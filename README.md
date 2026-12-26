@@ -195,6 +195,48 @@ The simulator creates eval actors, moving riders, paid orders and dispatch offer
 
 The Docker image contains both API and worker entry points.
 
+### Try Render free tier
+
+A `render.yaml` Blueprint is included for a free/evaluation deployment. It creates one Web Service and runs the dispatch worker inside the same process because free Render instances do not provide a separate always-on worker service.
+
+Set these environment values in Render:
+
+- `DATABASE_URL`
+- `LISTEN_DATABASE_URL`
+- `SUPABASE_URL`
+- `WEBHOOK_SECRET=whsec_aiopen_r2_test`
+- `ENABLE_EVAL=true`
+- `JWT_SECRET=<32-plus-random-characters>`
+- `REDIS_URL`
+- `OPENAI_API_KEY`, if AI support is tested
+
+The Blueprint configures:
+
+```text
+RUN_EMBEDDED_WORKER=true
+WORKER_CONCURRENCY=10
+RIDER_CAPACITY=2
+CORS_ORIGIN=*
+ENABLE_EVAL=true
+```
+
+Render deployment steps:
+
+1. Push `render.yaml` to GitHub.
+2. Open Render and select **New > Blueprint**.
+3. Connect the GitHub repository.
+4. Select `render.yaml` and enter the secret environment values.
+5. Deploy the service.
+6. Open `/health/live` and `/health/ready`.
+
+The startup command applies SQL migrations before launching the API and embedded worker:
+
+```text
+node scripts/migrate.js && node src/index.js
+```
+
+Free Render instances spin down after inactivity. The first request can be slow, and inactivity stops both API and embedded dispatch processing. Keep `ENABLE_EVAL=false` for public production use. A paid service or separate worker is required for an always-on production deployment.
+
 ### API service
 
 ```text

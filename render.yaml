@@ -1,0 +1,48 @@
+services:
+  - type: web
+    name: tomato-live-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerCommand: node scripts/migrate.js && node src/index.js
+    healthCheckPath: /health/live
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: LISTEN_DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: WEBHOOK_SECRET
+        sync: false
+      - key: ENABLE_EVAL
+        value: "true"
+      - key: JWT_SECRET
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: REDIS_URL
+        sync: false
+      - key: DISPATCH_RADIUS_KM
+        value: "5"
+      - key: DB_POOL_MAX
+        value: "10"
+      - key: WORKER_CONCURRENCY
+        value: "10"
+      - key: RIDER_CAPACITY
+        value: "2"
+      - key: RUN_EMBEDDED_WORKER
+        value: "true"
+      - key: APP_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: info
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: TRUST_PROXY
+        value: "true"
+      - key: TRUST_PROXY_NUMBERS
+        value: ""
+      - key: RATE_LIMIT_PER_MIN
+        value: "1200"
