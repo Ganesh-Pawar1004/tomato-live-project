@@ -28,8 +28,10 @@ services:
         value: "5"
       - key: DB_POOL_MAX
         value: "10"
+      - key: DATABASE_SSL_REJECT_UNAUTHORIZED
+        value: "false"
       - key: WORKER_CONCURRENCY
-        value: "10"
+        value: "8"
       - key: RIDER_CAPACITY
         value: "2"
       - key: RUN_EMBEDDED_WORKER

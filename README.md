@@ -298,3 +298,7 @@ Example error: `{"error":{"code":"VALIDATION_ERROR","message":"Invalid request",
 Use `rrLogger('INFO', correlationId, 'Order created', 'AFTER_REQUEST', 'Order creation', {orderId})`. Do not log credentials or location data. `REDIS_URL` enables shared per-IP rate limiting; startup fails if a configured Redis connection cannot be established, while runtime Redis failures fail open. Configure `CORS_ORIGIN` for your browser client and configure proxy trust only for known trusted proxies. Rate limits are per IP, so trust proxy settings determine the effective client address.
 
 The bundled properties reader deliberately has no encryption or external property-file loading. Use your deployment platform's secret manager to inject environment variables. `.env` is for local use and must not be committed.
+
+## Troubleshooting TLS
+
+For managed PostgreSQL hosts that present a certificate-chain issue, set `DATABASE_SSL_REJECT_UNAUTHORIZED=false` on all API, listener, migration, and worker processes as a temporary diagnostic. Prefer `true` (the default) once the Session Pooler hostname and CA chain are verified.

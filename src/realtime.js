@@ -14,7 +14,11 @@ export function startListener() {
     try {
       const { default: pg } = await import("pg");
       const { config } = await import("./config.js");
-      const c = new pg.Client({ connectionString: process.env.LISTEN_DATABASE_URL || config.db });
+      const postgresSsl = process.env.DATABASE_SSL_REJECT_UNAUTHORIZED === "false" ? { rejectUnauthorized: false } : undefined;
+      const c = new pg.Client({
+        connectionString: process.env.LISTEN_DATABASE_URL || config.db,
+        ...(postgresSsl ? { ssl: postgresSsl } : {}),
+      });
       listener = c;
       const reconnect = () => {
         if (listener !== c) return;
