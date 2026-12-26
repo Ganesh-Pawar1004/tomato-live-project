@@ -1,0 +1,43 @@
+{
+  "name": "tomato-live",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file=.env src/index.js",
+    "worker": "node --env-file=.env src/worker.js",
+    "migrate": "node --env-file=.env scripts/migrate.js",
+    "test": "node --test test/*.test.js",
+    "simulate": "node --env-file=.env scripts/simulate.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write \"**/*.{js,jsx,mjs,cjs,json,md}\"",
+    "format:check": "prettier --check \"**/*.{js,jsx,mjs,cjs,json,md}\""
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "express-openapi-validator": "^5.5.0",
+    "helmet": "^8.1.0",
+    "jose": "^6.0.0",
+    "pg": "^8.16.0",
+    "pino": "^9.0.0",
+    "pino-http": "^10.0.0",
+    "redis": "^5.0.0",
+    "swagger-ui-express": "^5.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-prefer-arrow-functions": "^3.10.2",
+    "globals": "^16.5.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-organize-imports": "^4.3.0",
+    "typescript-eslint": "^8.77.0"
+  }
+}
