@@ -5,4 +5,4 @@ RUN npm install --omit=dev && npm cache clean --force
 COPY --chown=node:node . .
 USER node
 EXPOSE 8000
-CMD ["node","src/index.js"]
+CMD ["sh","-c","node scripts/migrate.js && exec node src/index.js"]

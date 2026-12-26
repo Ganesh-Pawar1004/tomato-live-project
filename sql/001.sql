@@ -5,6 +5,7 @@ CREATE TABLE IF NOT EXISTS actors (
  last_seen timestamptz, seq bigint NOT NULL DEFAULT -1,
  CHECK(role <> 'rider' OR capacity > 0)
 );
+ALTER TABLE actors ADD COLUMN IF NOT EXISTS seq bigint NOT NULL DEFAULT -1;
 CREATE INDEX IF NOT EXISTS rider_geo ON actors(lat,lng) WHERE role='rider';
 CREATE TABLE IF NOT EXISTS orders (
  id uuid PRIMARY KEY, customer_id uuid NOT NULL REFERENCES actors(id), restaurant_id uuid NOT NULL REFERENCES actors(id),
