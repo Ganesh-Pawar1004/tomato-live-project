@@ -2,6 +2,15 @@ import assert from "node:assert/strict";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import test from "node:test";
 import { spec } from "../src/openapi.js";
+import { postgresConnectionOptions } from "../src/utilities/postgres-connection.js";
+
+test("PostgreSQL TLS policy overrides URL sslmode", () => {
+  const options = postgresConnectionOptions("postgresql://user:pass@db.example:5432/postgres?sslmode=require&application_name=tomato", false);
+  const url = new URL(options.connectionString);
+  assert.equal(url.searchParams.has("sslmode"), false);
+  assert.equal(url.searchParams.get("application_name"), "tomato");
+  assert.deepEqual(options.ssl, { rejectUnauthorized: false });
+});
 
 test("OpenAPI documents standard error responses", () => {
   const operation = spec.paths["/api/orders/{id}/track"].get;

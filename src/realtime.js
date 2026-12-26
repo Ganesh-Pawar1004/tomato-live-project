@@ -1,6 +1,7 @@
 import { access } from "./auth.js";
 import { pool, snapshot } from "./db.js";
 import { buildErrorObj, rrLogger } from "./utilities/logger.js";
+import { postgresConnectionOptions } from "./utilities/postgres-connection.js";
 
 const subscribers = new Map();
 let listener;
@@ -14,10 +15,11 @@ export function startListener() {
     try {
       const { default: pg } = await import("pg");
       const { config } = await import("./config.js");
-      const postgresSsl = process.env.DATABASE_SSL_REJECT_UNAUTHORIZED === "false" ? { rejectUnauthorized: false } : undefined;
       const c = new pg.Client({
-        connectionString: process.env.LISTEN_DATABASE_URL || config.db,
-        ...(postgresSsl ? { ssl: postgresSsl } : {}),
+        ...postgresConnectionOptions(
+          process.env.LISTEN_DATABASE_URL || config.db,
+          process.env.DATABASE_SSL_REJECT_UNAUTHORIZED !== "false"
+        ),
       });
       listener = c;
       const reconnect = () => {

@@ -2,14 +2,13 @@ import pg from "pg";
 import { config } from "../config.js";
 import { buildErrorObj, rrLogger } from "./logger.js";
 import { currentCorrelationId } from "./request-context.js";
+import { postgresConnectionOptions } from "./postgres-connection.js";
 
-const postgresSsl = process.env.DATABASE_SSL_REJECT_UNAUTHORIZED === "false" ? { rejectUnauthorized: false } : undefined;
 export const pool = new pg.Pool({
-  connectionString: config.db,
+  ...postgresConnectionOptions(config.db, process.env.DATABASE_SSL_REJECT_UNAUTHORIZED !== "false"),
   max: Number(process.env.DB_POOL_MAX || 10),
   connectionTimeoutMillis: 5000,
   idleTimeoutMillis: 30000,
-  ...(postgresSsl ? { ssl: postgresSsl } : {}),
 });
 pool.on("error", (e) => rrLogger("ERROR", currentCorrelationId(), "Postgres pool error", "ERROR", "Database pool", {}, buildErrorObj(e, { severity: "HIGH", raiseIncident: "TRUE" })));
 export async function tx(fn, correlationId) {
